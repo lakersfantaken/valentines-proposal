@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💘</title>
+  <style>
+    /* ========== Base Styles ========== */
+    :root {
+      --bg: #ffeef4;
+      --bg-accent: #ffe1ec;
+      --primary: #ff6b9c;
+      --primary-dark: #e65786;
+      --secondary: #ffb6c9;
+      --text-main: #40222c;
+      --text-soft: #80505f;
+      --card-bg: #ffffff;
+      --success: #5ec69a;
+      --shadow-soft: 0 18px 40px rgba(255, 105, 180, 0.18);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --transition-fast: 0.2s ease-out;
+      --transition-med: 0.35s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #ffeaf1 0, #ffeef4 40%, #ffe1ec 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 960px; /* Increased from 720px to fit larger video */
+      background: linear-gradient(135deg, #ffffffee, #fff7faee);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 24px 20px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: 32px 32px 36px;
+      }
+    }
+
+    .app-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    .step {
+      display: none;
+      animation: fadeInUp var(--transition-med);
+      position: relative;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    .step-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .step-title {
+      font-size: clamp(1.8rem, 4vw, 2.3rem);
+      letter-spacing: 0.03em;
+    }
+
+    .step-subtext {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    /* ========== Buttons ========== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        opacity var(--transition-fast);
+      outline-offset: 2px;
+      white-space: nowrap;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(255, 107, 156, 0.4);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 14px 32px rgba(255, 107, 156, 0.55);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: 0 6px 16px rgba(255, 107, 156, 0.3);
+    }
+
+    .btn-ghost {
+      background: #fff7fb;
+      color: var(--text-main);
+      border: 1px solid #ffd2e2;
+      box-shadow: 0 6px 14px rgba(255, 192, 203, 0.35);
+    }
+
+    .btn-ghost:hover,
+    .btn-ghost:focus-visible {
+      background: #fff0f7;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: var(--bg-accent);
+      color: var(--text-main);
+      border-radius: var(--radius-pill);
+      padding-inline: 20px;
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn-next-row {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ========== Step 1: Proposal ========== */
+    .proposal-wrapper {
+      margin-top: 10px;
+    }
+
+    .proposal-buttons-container {
+      position: relative;
+      margin-top: 26px;
+      margin-inline: auto;
+      max-width: 420px;
+      height: 210px;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: radial-gradient(circle at top, #ffe3ef 0, #ffeef4 40%, #ffe1ec 100%);
+      overflow: hidden;
+    }
+
+    .proposal-buttons-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .proposal-yes,
+    .proposal-no {
+      position: absolute;
+      min-width: 110px;
+    }
+
+    .proposal-yes {
+      left: calc(50% - 80px);
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .proposal-no {
+      top: 50%;
+      left: calc(50% + 80px);
+      transform: translate(-50%, -50%);
+      /* We will switch this button to fixed positioning via JS
+         so it can run around the whole viewport. */
+      transition: top 0.2s ease-out, left 0.2s ease-out;
+      touch-action: none; /* help with touchmove interactions */
+    }
+
+    /* ========== Intro Screen ========== */
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #fff0f5 0%, #ffe6ee 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transition: opacity 0.8s ease-out;
+    }
+
+    .intro-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro-text {
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #ff6b9c, #e65786);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      animation: heartbeat 1.5s ease-in-out infinite;
+      letter-spacing: 2px;
+    }
+
+    .intro-heart {
+      font-size: 3rem;
+      animation: floatUp 3s ease-in-out infinite;
+    }
+
+    /* Music Control Button */
+    .music-control {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.8);
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s;
+    }
+    
+    .music-control:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      15% { transform: scale(1.1); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.1); }
+      60% { transform: scale(1); }
+    }
+
+    /* Wings for the NO button */
+    .proposal-no::before,
+    .proposal-no::after {
+      content: '🤍';
+      font-size: 24px;
+      position: absolute;
+      top: -20px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    }
+
+    .proposal-no::before {
+      left: -20px;
+      transform: rotate(-30deg);
+    }
+
+    .proposal-no::after {
+      right: -20px;
+      transform: rotate(30deg) scaleX(-1);
+    }
+
+    .proposal-no.flying::before,
+    .proposal-no.flying::after {
+      opacity: 1;
+    }
+
+    .proposal-no.flying::before {
+      animation: wingFlapLeft 0.15s infinite alternate;
+    }
+    .proposal-no.flying::after {
+      animation: wingFlapRight 0.15s infinite alternate;
+    }
+
+    /* Fix YES button to be stationary (no hover movement that breaks centering) */
+    .proposal-yes:hover,
+    .proposal-yes:focus-visible {
+      transform: translate(-50%, -50%) !important;
+      box-shadow: 0 14px 32px rgba(255, 107, 156, 0.55);
+    }
+
+    .proposal-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+
+    /* ========== Video ========== */
+    .video-wrapper {
+      margin-top: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-accent);
+      padding: 8px;
+      /* Make it larger */
+      width: 100%;
+      max-width: 900px; /* Increased from 600px */
+      margin-inline: auto;
+      box-shadow: 0 10px 25px rgba(255, 107, 156, 0.25);
+    }
+
+    video {
+      width: 100%;
+      /* Ensure it takes up vertical space comfortably */
+      min-height: 400px; /* Increased min-height */
+      max-height: 80vh;  /* Allow it to be taller */
+      object-fit: contain; /* changed from cover to contain so full video is seen */
+      display: block;
+      border-radius: 14px;
+      background-color: #000;
+    }
+
+    .celebrate-text {
+      font-size: clamp(1.9rem, 4.4vw, 2.6rem);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    /* ========== Cards (Cuisine / Movie) ========== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .choice-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 14px 10px;
+      border: 2px solid transparent;
+      box-shadow: 0 10px 22px rgba(255, 192, 203, 0.25);
+      display: flex;
+      flex-direction: column; /* Stack content vertically */
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        transform var(--transition-fast),
+        background-color var(--transition-fast),
+        color var(--transition-fast);
+      min-height: 70px;
+      user-select: none;
+      gap: 8px; /* Space between elements */
+    }
+
+    .movie-poster {
+      width: 100%;
+      max-width: 100px;
+      height: auto;
+      border-radius: 8px;
+      object-fit: cover;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .choice-card[data-type="surprise"] {
+      background: linear-gradient(135deg, #ffe7ff, #ffe0f0);
+    }
+
+    .choice-card:hover,
+    .choice-card:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(255, 192, 203, 0.4);
+      outline: none;
+    }
+
+    .choice-card.selected {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #ffe6f1, #ffeef7);
+      box-shadow: 0 18px 36px rgba(255, 107, 156, 0.35);
+    }
+
+    .choice-label {
+      font-size: 1rem;
+    }
+
+    /* ========== Final Step ========== */
+    .final-main-text {
+      font-size: clamp(2rem, 4.8vw, 2.7rem);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .final-subtext {
+      text-align: center;
+      font-size: 1rem;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+    }
+
+    .final-message {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      line-height: 1.5;
+      box-shadow: 0 10px 22px rgba(255, 192, 203, 0.3);
+      margin-bottom: 14px;
+    }
+
+    .final-summary {
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    /* ========== Floating Hearts ========== */
+    .hearts-layer {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 16px;
+      opacity: 0;
+      transform: translate3d(0, 0, 0) scale(0.8);
+      animation: floatUp 6s linear infinite;
+    }
+
+    .heart:nth-child(1) {
+      left: 8%;
+      bottom: -12%;
+      animation-delay: 0s;
+    }
+    .heart:nth-child(2) {
+      left: 25%;
+      bottom: -18%;
+      animation-delay: 1.2s;
+    }
+    .heart:nth-child(3) {
+      left: 45%;
+      bottom: -15%;
+      animation-delay: 2.4s;
+    }
+    .heart:nth-child(4) {
+      left: 65%;
+      bottom: -20%;
+      animation-delay: 3.6s;
+    }
+    .heart:nth-child(5) {
+      left: 82%;
+      bottom: -16%;
+      animation-delay: 4.8s;
+    }
+
+    /* ========== Falling Food Animation ========== */
+    .falling-emoji {
+      position: fixed;
+      top: -50px;
+      font-size: 2rem;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fallDown 3s linear forwards;
+    }
+
+    @keyframes fallDown {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    /* ========== Animations ========== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0) scale(0.8);
+      }
+      10% {
+        opacity: 0.9;
+      }
+      50% {
+        transform: translate3d(-6px, -60vh, 0) scale(1.05);
+      }
+      80% {
+        opacity: 0.2;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(4px, -90vh, 0) scale(0.9);
+      }
+    }
+
+    @keyframes wingFlapLeft {
+      from { transform: rotate(-30deg); }
+      to { transform: rotate(-50deg); }
+    }
+
+    @keyframes wingFlapRight {
+      from { transform: rotate(30deg) scaleX(-1); }
+      to { transform: rotate(50deg) scaleX(-1); }
+    }
+
+    /* ========== Cat Decorations ========== */
+    .cat-decoration {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      height: 100vh;
+      width: 300px; /* Give it width so embed knows how to render */
+      z-index: 1000; /* Above everything */
+      pointer-events: none;
+      
+      /* Flexbox for centering */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      
+      /* Use visibility/opacity instead of display:none so script can load */
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.5s ease-in;
+    }
+
+    .cat-decoration.visible {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .cat-left {
+      left: 0;
+    }
+
+    .cat-right {
+      right: 0;
+      transform: scaleX(-1);
+    }
+
+    /* ========== Utility ========== */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="intro-screen" id="intro-screen">
+    <div class="intro-text">ADVIKA</div>
+    <div class="intro-heart">💖</div>
+  </div>
+
+  <!-- Background Music Audio -->
+  <audio id="bg-music" loop preload="auto" autoplay>
+    <source src="E85.mp3" type="audio/mpeg" />
+    <source src="E85.mp3" type="audio/mp3" />
+  </audio>
+
+  <!-- Music Toggle Button -->
+  <button id="music-toggle" class="music-control" aria-label="Toggle music">
+    🎵
+  </button>
+
+  <div class="app-shell" role="main">
+    <!-- Hearts background -->
+    <div class="hearts-layer" aria-hidden="true">
+      <div class="heart">💗</div>
+      <div class="heart">💘</div>
+      <div class="heart">💕</div>
+      <div class="heart">💖</div>
+      <div class="heart">💓</div>
+    </div>
+
+    <div class="app-inner">
+      <!-- Step 1: Proposal -->
+      <section
+        class="step step-1 active"
+        data-step="0"
+        aria-label="Valentine's Day proposal"
+      >
+        <header class="step-header">
+          <h1 class="step-title" id="proposal-title">Will you be my Valentine?</h1>
+          <p class="step-subtext">No take-backs. 💌</p>
+        </header>
+
+        <div class="proposal-wrapper" aria-describedby="proposal-caption">
+          <div
+            class="proposal-buttons-container"
+            id="proposal-container"
+          >
+            <div class="proposal-buttons-inner">
+              <button
+                type="button"
+                class="btn btn-primary proposal-yes"
+                id="yes-btn"
+              >
+                YES 💖
+              </button>
+              <button
+                type="button"
+                class="btn btn-ghost proposal-no"
+                id="no-btn"
+                aria-label="Totally not the right choice"
+              >
+                NO 🙄
+              </button>
+            </div>
+          </div>
+          <p class="proposal-caption" id="proposal-caption">
+            Choose wisely 😈
+          </p>
+        </div>
+      </section>
+
+      <!-- Step 2: Celebration -->
+      <section
+        class="step step-2"
+        data-step="1"
+        aria-label="Celebration"
+      >
+        <div class="step-header">
+          <h2 class="celebrate-text">YAYAYAY!!! 🎉💘</h2>
+          <p class="step-subtext">
+            I knew you&apos;d say yes. Here&apos;s to us. 💞
+          </p>
+        </div>
+
+        <div class="video-wrapper">
+          <!-- Replace VIDEO_SRC_HERE with your own video file path or URL -->
+          <video
+            id="memories-video"
+            controls
+            preload="metadata"
+            autoplay
+            playsinline
+          >
+            <source src="video.mov" type="video/quicktime" />
+            <source src="video.mov" type="video/mp4" />
+            Your browser couldn&apos;t load our memories right now. Try again later
+            or tap me to change the video. 💿
+          </video>
+        </div>
+
+        <div class="btn-next-row">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="to-cuisine-btn"
+          >
+            Next ➜
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 3: Cuisine picker -->
+      <section
+        class="step step-3"
+        data-step="2"
+        aria-label="Pick our dinner cuisine"
+      >
+        <header class="step-header">
+          <h2 class="step-title">Pick our food 😋</h2>
+          <p class="step-subtext">
+            What are we craving for the big night?
+          </p>
+        </header>
+
+        <div class="card-grid" role="list">
+          <button
+            type="button"
+            class="choice-card"
+            role="listitem"
+            data-choice-type="cuisine"
+            data-value="Mexican"
+          >
+            <span class="choice-label">Mexican 🌮</span>
+          </button>
+          <button
+            type="button"
+            class="choice-card"
+            role="listitem"
+            data-choice-type="cuisine"
+            data-value="Indian"
+          >
+            <span class="choice-label">Indian 🍛</span>
+          </button>
+          <button
+            type="button"
+            class="choice-card"
+            role="listitem"
+            data-choice-type="cuisine"
+            data-value="Chinese"
+          >
+            <span class="choice-label">Chinese 🥡</span>
+          </button>
+          <button
+            type="button"
+            class="choice-card"
+            role="listitem"
+            data-choice-type="cuisine"
+            data-value="Thai"
+          >
+            <span class="choice-label">Thai 🍜</span>
+          </button>
+          <button
+            type="button"
+            class="choice-card"
+            role="listitem"
+            data-choice-type="cuisine"
+            data-type="surprise"
+            data-value="Surprise me"
+          >
+            <span class="choice-label">Surprise me 🎁</span>
+          </button>
+        </div>
+
+        <div class="btn-next-row">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="to-movie-btn"
+            disabled
+          >
+            Next ➜
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 4: Movie picker -->
+      <section
+        class="step step-4"
+        data-step="3"
+        aria-label="Pick our movie"
+      >
+        <header class="step-header">
+          <h2 class="step-title">Pick our movie 🎬</h2>
+          <p class="step-subtext">
+            Double-feature cuddle session loading…
+          </p>
+        </header>
+
+        <div class="card-grid" role="list">
+          <button
+            type="button"
+            class="choice-card"
+            role="listitem"
+            data-choice-type="movie"
+            data-value="Crazy Stupid Love"
+          >
+            <img src="https://m.media-amazon.com/images/M/MV5BMTg2MjkwMTM0NF5BMl5BanBnXkFtZTcwMzc4NDg2NQ@@._V1_.jpg" alt="Crazy Stupid Love" class="movie-poster" referrerpolicy="no-referrer">
+            <span class="choice-label">Crazy Stupid Love 🍿</span>
+          </button>
+          <button
+            type="button"
+            class="choice-card"
+            role="listitem"
+            data-choice-type="movie"
+            data-value="The Proposal"
+          >
+            <img src="https://upload.wikimedia.org/wikipedia/en/0/02/The_Proposal.jpg" alt="The Proposal" class="movie-poster" referrerpolicy="no-referrer">
+            <span class="choice-label">The Proposal 🎟️</span>
+          </button>
+          <button
+            type="button"
+            class="choice-card"
+            role="listitem"
+            data-choice-type="movie"
+            data-value="About Time"
+          >
+            <img src="about-time.jpg" alt="About Time" class="movie-poster">
+            <span class="choice-label">About Time 💫</span>
+          </button>
+        </div>
+
+        <div class="btn-next-row">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="to-final-btn"
+            disabled
+          >
+            Next ➜
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 5: Final message -->
+      <section
+        class="step step-5"
+        data-step="4"
+        aria-label="Final message"
+      >
+        <header class="step-header">
+          <h2 class="final-main-text">I CAN&apos;T WAIT ❤️</h2>
+          <p class="final-subtext">For the best day ever.</p>
+        </header>
+
+        <article class="final-message">
+          <!-- PERSONALIZE THIS TEXT -->
+          Dear Advika,<br /><br />
+          Happy Valentines Day Advika! These past 2 years have been the best years
+          of my life. We have made the best memories ever and I know that our love
+          is meant to be. I remember two years ago was our first kiss, Febuary 14, 
+          2024. That day after a very akward first kiss, I went home squeling in joy.
+          Now we are at different colleges and see each other less and less but our 
+          love grows exponentially. After everything we have gone through it is way 
+          to late to quit now. I have a very great life envisioned for us and I can't 
+          wait to make it all come true. Thank you for being the best girlfriend ever
+          and having to put up with my annoying ahh. I love you so much and lets enjoy
+          this upcoming weekend!! MUAH 💗
+        </article>
+
+        <p class="final-summary" id="final-summary-line">
+          Food: &mdash; • Movie: &mdash;
+        </p>
+
+        <p class="step-subtext center">
+          (You can screenshot this so you can never pretend you forgot our plans. 😉)
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <!-- Global Cat Decorations -->
+  <div id="cat-left" class="cat-decoration cat-left">
+    <div class="tenor-gif-embed" data-postid="12332973546502369976" data-share-method="host" data-aspect-ratio="1.33333" data-width="100%">
+      <a href="https://tenor.com/view/bleh-cat-silly-cat-cat-sticking-tongue-out-gif-12332973546502369976">Bleh Cat Silly Cat GIF</a> from <a href="https://tenor.com/search/bleh+cat-gifs">Bleh Cat GIFs</a>
+    </div>
+  </div>
+
+  <div id="cat-right" class="cat-decoration cat-right">
+    <div class="tenor-gif-embed" data-postid="12332973546502369976" data-share-method="host" data-aspect-ratio="1.33333" data-width="100%">
+      <a href="https://tenor.com/view/bleh-cat-silly-cat-cat-sticking-tongue-out-gif-12332973546502369976">Bleh Cat Silly Cat GIF</a> from <a href="https://tenor.com/search/bleh+cat-gifs">Bleh Cat GIFs</a>
+    </div>
+  </div>
+
+  <script>
+    // ========== State Management ==========
+    const steps = Array.from(document.querySelectorAll(".step"));
+    let currentStepIndex = 0;
+
+    // Handle Intro Screen
+    const introScreen = document.getElementById("intro-screen");
+    const bgMusic = document.getElementById("bg-music");
+    const musicToggle = document.getElementById("music-toggle");
+    const memoriesVideo = document.getElementById("memories-video");
+    let isMusicPlaying = false;
+
+    // Function to try playing music (browsers block auto-audio often)
+    function tryPlayMusic() {
+      if (!isMusicPlaying && currentStepIndex !== 1) {
+        bgMusic.volume = 0.5;
+        bgMusic.play().then(() => {
+          isMusicPlaying = true;
+          musicToggle.textContent = "🎵";
+        }).catch(err => {
+          console.log("Auto-play blocked, waiting for interaction");
+          musicToggle.textContent = "🔇";
+        });
+      }
+    }
+    
+    // Attempt to play immediately on load
+    tryPlayMusic();
+
+    function pauseMusic() {
+      bgMusic.pause();
+      isMusicPlaying = false;
+      musicToggle.textContent = "🔇";
+    }
+
+    musicToggle.addEventListener("click", () => {
+      if (isMusicPlaying) {
+        pauseMusic();
+      } else {
+        tryPlayMusic();
+      }
+    });
+
+    // Add global interaction listeners to ensure music starts ASAP
+    ['click', 'touchstart', 'mousemove', 'keydown'].forEach(event => {
+        document.body.addEventListener(event, () => {
+             tryPlayMusic();
+        }, { once: true });
+    });
+    
+    // Auto-hide intro after 3 seconds
+    setTimeout(() => {
+      introScreen.classList.add("hidden");
+      // Optional: remove it from DOM after transition
+      setTimeout(() => {
+        introScreen.style.display = "none";
+        // Try to start music again after intro, just in case
+        tryPlayMusic();
+      }, 800);
+    }, 3000);
+
+    // Initial click on body can help unlock audio context
+    document.body.addEventListener("click", () => {
+        // Only if we are NOT on the video step (step 2 is index 1)
+        if (currentStepIndex !== 1 && !isMusicPlaying) {
+            tryPlayMusic();
+        }
+    });
+
+    function showStep(index) {
+      currentStepIndex = index;
+      steps.forEach((step, i) => {
+        step.classList.toggle("active", i === index);
+      });
+
+      // Handle music vs video logic
+      // Step 2 (index 1) is the Celebration/Video step.
+      if (index === 1) {
+        // Stop background music so video audio can be heard
+        bgMusic.pause();
+      } else {
+        // If coming back from video or moving to other steps, resume music
+        // (only if user hadn't explicitly muted it, but for simplicity let's resume)
+        if (isMusicPlaying) { 
+           bgMusic.play(); 
+        } else {
+           // If it was paused, maybe we should leave it? 
+           // Or aggressive love mode: resume it!
+           // Let's check if the user *wants* music based on the toggle state visual?
+           // Actually, simpler: just resume if we think it should be on.
+           bgMusic.play().catch(()=>{});
+           isMusicPlaying = true;
+           musicToggle.textContent = "🎵";
+        }
+      }
+
+      // Handle Cat Decorations (Step 5 -> Index 4)
+      if (index === 4) {
+        catLeft.classList.add("visible");
+        catRight.classList.add("visible");
+      } else {
+        catLeft.classList.remove("visible");
+        catRight.classList.remove("visible");
+      }
+    }
+
+    /** @type {string | null} */
+    let selectedCuisine = null;
+    /** @type {string | null} */
+    let selectedMovie = null;
+
+    const yesBtn = document.getElementById("yes-btn");
+    const noBtn = document.getElementById("no-btn");
+    const proposalContainer = document.getElementById("proposal-container");
+    const toCuisineBtn = document.getElementById("to-cuisine-btn");
+    const toMovieBtn = document.getElementById("to-movie-btn");
+    const toFinalBtn = document.getElementById("to-final-btn");
+    const finalSummaryLine = document.getElementById("final-summary-line");
+
+    const catLeft = document.getElementById("cat-left");
+    const catRight = document.getElementById("cat-right");
+
+    // ========== Step Transitions ==========
+    yesBtn.addEventListener("click", () => {
+      showStep(1);
+    });
+
+    // Falling Emojis Logic
+    const FOOD_EMOJIS = ["🍛", "🍚", "🥘", "🥟", "🌶️", "🍲", "🍗", "🥣", "🌮", "🍕", "🍣", "🍝", "🍜"];
+    const MOVIE_EMOJIS = ["🍿", "🎬", "🎟️", "🥤", "🍫", "📽️"];
+
+    function triggerFallingEmojis(emojis) {
+      const duration = 2000; // Generate for 2 seconds
+      const end = Date.now() + duration;
+
+      const interval = setInterval(() => {
+        if (Date.now() > end) {
+          clearInterval(interval);
+          return;
+        }
+
+        const emoji = document.createElement("div");
+        emoji.classList.add("falling-emoji");
+        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        
+        // Random positioning and physics
+        emoji.style.left = Math.random() * 100 + "vw";
+        emoji.style.animationDuration = (Math.random() * 2 + 1.5) + "s"; // 1.5s to 3.5s
+        
+        document.body.appendChild(emoji);
+
+        // Cleanup after animation
+        setTimeout(() => {
+          emoji.remove();
+        }, 3500);
+      }, 100); // New emoji every 100ms
+    }
+
+    toCuisineBtn.addEventListener("click", () => {
+      showStep(2);
+      // Removed triggerFallingFood() from here based on user request to do it AFTER food decision
+    });
+
+    toMovieBtn.addEventListener("click", () => {
+      showStep(3);
+      triggerFallingEmojis(FOOD_EMOJIS);
+    });
+
+    toFinalBtn.addEventListener("click", () => {
+      showStep(4);
+      triggerFallingEmojis(MOVIE_EMOJIS);
+    });
+
+    toFinalBtn.addEventListener("click", () => {
+      showStep(4);
+
+      const cuisineText = selectedCuisine || "—";
+      const movieText = selectedMovie || "—";
+      finalSummaryLine.textContent = `Food: ${cuisineText} • Movie: ${movieText}`;
+    });
+
+    // ========== Choice Card Handling ==========
+    const choiceCards = Array.from(
+      document.querySelectorAll(".choice-card")
+    );
+
+    choiceCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const type = card.getAttribute("data-choice-type");
+        const value = card.getAttribute("data-value");
+        if (!type || !value) return;
+
+        // Clear selection within the same group
+        choiceCards
+          .filter((c) => c.getAttribute("data-choice-type") === type)
+          .forEach((c) => c.classList.remove("selected"));
+
+        card.classList.add("selected");
+
+        if (type === "cuisine") {
+          selectedCuisine = value;
+          toMovieBtn.disabled = false;
+        } else if (type === "movie") {
+          selectedMovie = value;
+          toFinalBtn.disabled = false;
+        }
+      });
+    });
+
+    // ========== NO Button Dodge Logic ==========
+    // The NO button will move when the pointer or finger gets close.
+    const DODGE_THRESHOLD = 120; // distance in pixels
+
+    function maybeDodgeNoButton(pointerX, pointerY) {
+      // Only dodge on the first screen
+      if (currentStepIndex !== 0) return;
+
+      const noRect = noBtn.getBoundingClientRect();
+      const noCenterX = noRect.left + noRect.width / 2;
+      const noCenterY = noRect.top + noRect.height / 2;
+
+      const dx = noCenterX - pointerX;
+      const dy = noCenterY - pointerY;
+      const distance = Math.hypot(dx, dy);
+
+      if (distance < DODGE_THRESHOLD) {
+        // Activate wings
+        if (!noBtn.classList.contains("flying")) {
+          noBtn.classList.add("flying");
+        }
+
+        // Calculate vector away from mouse
+        let moveX = dx;
+        let moveY = dy;
+        
+        // If right on top, pick random direction
+        if (distance === 0) {
+          moveX = Math.random() - 0.5;
+          moveY = Math.random() - 0.5;
+        }
+
+        // Normalize
+        const len = Math.hypot(moveX, moveY);
+        const dirX = moveX / len;
+        const dirY = moveY / len;
+
+        // Move by a fixed distance
+        const JUMP_DIST = 60; // smaller steps
+        let newLeft = noRect.left + dirX * JUMP_DIST;
+        let newTop = noRect.top + dirY * JUMP_DIST;
+
+        // Check bounds
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const padding = 20;
+
+        // Clamp to viewport instead of random teleport
+        newLeft = Math.max(padding, Math.min(viewportWidth - noRect.width - padding, newLeft));
+        newTop = Math.max(padding, Math.min(viewportHeight - noRect.height - padding, newTop));
+
+        // If we hit a wall (didn't move much), try to slide sideways
+        if (Math.abs(newLeft - noRect.left) < 10 && Math.abs(newTop - noRect.top) < 10) {
+            // Pick a perpendicular direction to slide
+            // if dirX was dominant, flip Y.
+             if (Math.abs(dirX) > Math.abs(dirY)) {
+                newTop += (Math.random() > 0.5 ? 1 : -1) * JUMP_DIST;
+             } else {
+                newLeft += (Math.random() > 0.5 ? 1 : -1) * JUMP_DIST;
+             }
+             // Re-clamp
+             newLeft = Math.max(padding, Math.min(viewportWidth - noRect.width - padding, newLeft));
+             newTop = Math.max(padding, Math.min(viewportHeight - noRect.height - padding, newTop));
+        }
+
+        // Apply
+        noBtn.style.position = "fixed";
+         noBtn.style.transform = "none";
+         noBtn.style.left = `${newLeft}px`;
+         noBtn.style.top = `${newTop}px`;
+      }
+    }
+
+    // Mouse / pointer movement
+    document.addEventListener("mousemove", (event) => {
+      maybeDodgeNoButton(event.clientX, event.clientY);
+    });
+
+    // Touch movement for mobile
+    document.addEventListener(
+      "touchmove",
+      (event) => {
+        const touch = event.touches[0];
+        if (!touch) return;
+        maybeDodgeNoButton(touch.clientX, touch.clientY);
+      },
+      { passive: true }
+    );
+
+    // Touchstart as an extra cue (if they tap directly nearby)
+    document.addEventListener(
+      "touchstart",
+      (event) => {
+        const touch = event.touches[0];
+        if (!touch) return;
+        maybeDodgeNoButton(touch.clientX, touch.clientY);
+      },
+      { passive: true }
+    );
+
+    // Prevent accidental focus outline on NO button click (even though it should be hard to click!)
+    noBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+    });
+
+    // Basic keyboard support: Left/Right arrows on cuisine/movie steps cycle choices
+    function handleArrowNavigation(event) {
+      const { key } = event;
+      if (key !== "ArrowRight" && key !== "ArrowLeft") return;
+
+      const activeStep = steps[currentStepIndex];
+      const cardsInStep = Array.from(
+        activeStep.querySelectorAll(".choice-card")
+      );
+      if (!cardsInStep.length) return;
+
+      const currentIndex = cardsInStep.findIndex((card) =>
+        card.classList.contains("selected")
+      );
+
+      let nextIndex = 0;
+      if (currentIndex === -1) {
+        nextIndex = 0;
+      } else if (key === "ArrowRight") {
+        nextIndex = (currentIndex + 1) % cardsInStep.length;
+      } else if (key === "ArrowLeft") {
+        nextIndex =
+          (currentIndex - 1 + cardsInStep.length) % cardsInStep.length;
+      }
+
+      cardsInStep[nextIndex].click();
+    }
+
+    document.addEventListener("keydown", handleArrowNavigation);
+  </script>
+  
+  <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+</body>
+</html>
+
